@@ -14,8 +14,8 @@ it is written for one profession only.
 
 ## Requirements
 
-- PHP 8.2 or later; doctrine/orm 2.15 or 3;
-- omnisense/omnibase 7.0 or later (7.x), omnibridge/symfony 3.0 or later, omnipack/office;
+- PHP 8.2 or later;
+- omnisense/omnibase 7.2 or later (7.x), omnibridge/symfony 3.2 or later, omnipack/office;
 - Symfony 6.4, 7 or 8 (config, console, dependency-injection, form,
   http-kernel, security-bundle).
 
@@ -63,6 +63,11 @@ roles are `[ROLE_PRACTITIONER]`, a group "Secrétariat" with `[ROLE_SECRETARY]`.
 of the bundle's own.
 
 Then a migration: 7 tables prefixed `health_`.
+
+With omnibridge/eloquent instead of Doctrine, `bin/console omnibridge:schema:create` makes the tables on an empty
+database and `bin/console omnibridge:schema:update --force` brings them up to date after an upgrade. The bundle
+requires no Doctrine package: the persistence is the site's choice (with omnibridge/doctrine, the site requires
+doctrine/orm and doctrine/doctrine-bundle itself).
 
 ## Configuration
 

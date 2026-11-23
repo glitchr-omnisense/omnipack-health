@@ -24,7 +24,7 @@ by the ANS.
 ## Installation
 
 ```sh
-composer require omnipack/health          # brings omnipack/office, omnisense/omnibase 7.0 and omnibridge/symfony
+composer require omnipack/health          # brings omnipack/office, omnisense/omnibase 7.2 and omnibridge/symfony
 ```
 
 Under Symfony, enable the bundles and import the pages:
@@ -47,6 +47,11 @@ health_admin_controller:
 
 Then a migration (`bin/console make:migration`, 7 tables prefixed `health_`) and the roles of
 [docs/index.md](docs/index.md#installation) in `security.yaml`.
+
+With omnibridge/eloquent instead of Doctrine, `bin/console omnibridge:schema:create` makes the tables on an empty
+database and `bin/console omnibridge:schema:update --force` brings them up to date after an upgrade. The bundle
+requires no Doctrine package: the persistence is the site's choice (with omnibridge/doctrine, the site requires
+doctrine/orm and doctrine/doctrine-bundle itself).
 
 ## First use
 
