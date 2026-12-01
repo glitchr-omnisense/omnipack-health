@@ -2,10 +2,8 @@
 
 namespace Base\Health\Controller\Admin\Crud;
 
-use Base\Admin\Attribute\AdminAction;
 use Base\Admin\Config\Action;
 use Base\Admin\Config\Actions;
-use Base\Admin\Config\Crud;
 use Base\Admin\Controller\AbstractCrudController;
 use Base\Health\Entity\Practitioner;
 use Base\Office\Controller\Admin\OpenToTrait;
@@ -16,8 +14,6 @@ use Base\Field\SelectField;
 use Base\Field\TextField;
 use Base\Health\Enum\Sector;
 use Base\Health\Service\PractitionerRegistry;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\Service\Attribute\Required;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -93,25 +89,5 @@ class PractitionerCrudController extends AbstractCrudController
     public function setRegistry(PractitionerRegistry $registry): void
     {
         $this->registry = $registry;
-    }
-
-    /** "Lire l'Annuaire Santé". */
-    #[AdminAction('/{entityId}/registry')]
-    public function registry(Request $request, string $entityId): Response
-    {
-        /** @var Practitioner $practitioner */
-        $practitioner = $this->findEntity($entityId);
-        try {
-            $professional = $this->registry?->refresh($practitioner);
-            if (null === $professional) {
-                $this->addFlash('warning', $this->translator?->trans(null === $practitioner->getRpps() ? 'admin.registry.no_rpps' : 'admin.registry.unknown', [], 'health') ?? '');
-            } else {
-                $this->addFlash('success', $this->translator?->trans('admin.registry.read', ['name' => $professional->name(), 'profession' => (string) ($professional->profession ?? '—')], 'health') ?? '');
-            }
-        } catch (\Throwable $e) {
-            $this->addFlash('danger', $this->translator?->trans('admin.registry.unavailable', ['error' => $e->getMessage()], 'health') ?? $e->getMessage());
-        }
-
-        return $this->redirect((string) ($request->headers->get('referer') ?: $this->generateUrl('admin_crud_practitioners_index')));
     }
 }

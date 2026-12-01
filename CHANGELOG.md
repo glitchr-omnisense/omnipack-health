@@ -2,6 +2,9 @@
 
 ## 2.2.0
 
+- The practitioners' « Registry » is a page of its own (omnipack/admin 2.2's `#[CrudAction]`):
+  `Controller\Admin\Practitioner\Registry`, with the registry and the translator. Route, address, token and permission
+  unchanged.
 Doctrine is the site's choice: the bundle requires no Doctrine package and runs on omnibridge/eloquent as on
 omnibridge/doctrine (omnisense/omnibase 7.2, omnibridge/symfony 3.2). Nothing changes in its code.
 

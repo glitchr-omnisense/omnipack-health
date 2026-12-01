@@ -38,7 +38,7 @@
         "league/flysystem-bundle": "^3.0",
         "omnibridge/doctrine": "^4.0",
         "omnibridge/eloquent": "^2.2",
-        "omnipack/admin": "^2.0",
+        "omnipack/admin": "^2.2",
         "phpunit/phpunit": "^10.5|^11.0|^12.0",
         "symfony/framework-bundle": "^6.4|^7.0|^8.0",
         "symfony/http-client": "^6.4|^7.0|^8.0",
@@ -54,6 +54,9 @@
         "omnipack/mailbox": "Patients write to the secretariat or to their practitioner (desks), attachments in the vault",
         "omnisense/omnistate": "With omnistate/annuaire-sante: the team read from the RPPS",
         "drenso/symfony-oidc-bundle": "FranceConnect for patients, Pro Santé Connect for practitioners; the IdentityLink entity keeps who is who by sub"
+    },
+    "conflict": {
+        "omnipack/admin": "<2.2"
     },
     "autoload": {
         "psr-4": {
