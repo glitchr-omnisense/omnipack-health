@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- omnisense/omnibase 8.0 too (`^7.2|^8.0`), which moved the demonstration out of the core into omnibridge/demo: the
+  pack does not require it, it suggests it. Its demonstration accounts (`src/Demo`) are declared where the package is
+  installed and left out otherwise - `config/services.php` loads them only when `Base\Demo\DemoAccountProviderInterface`
+  exists, and Symfony never loads an excluded class -, so `composer remove omnibridge/demo` leaves the pack working.
+
 ## 2.2.0
 
 - The practitioners' « Registry » is a page of its own (omnipack/admin 2.2's `#[CrudAction]`):
