@@ -24,7 +24,7 @@
         "php": "^8.2",
         "omnibridge/symfony": "^3.2",
         "omnipack/office": "^3.1",
-        "omnisense/omnibase": "^7.2|^8.0",
+        "omnisense/omnibase": "^7.2",
         "symfony/config": "^6.4|^7.0|^8.0",
         "symfony/console": "^6.4|^7.0|^8.0",
         "symfony/dependency-injection": "^6.4|^7.0|^8.0",
@@ -48,7 +48,7 @@
         "omnibase/health": "self.version"
     },
     "suggest": {
-        "omnibridge/demo": "Its demonstration accounts (src/Demo, one for each role of the trade), declared where omnibridge/demo is installed - omnibase 8.0 moved the demonstration out of the core; without it they are left out (config/services.php: interface_exists)",
+        "omnibridge/demo": "Its demonstration accounts (src/Demo, one for each role of the trade), declared where omnibridge/demo is installed - omnibase 7.4 moved the demonstration out of the core; without it they are left out (config/services.php: interface_exists)",
         "omnibridge/doctrine": "The persistence on Doctrine's ORM (base.persistence: doctrine): the bundle reads and writes through it",
         "omnibridge/eloquent": "The persistence on Illuminate's database (base.persistence: eloquent): the bundle reads and writes through it",
         "omnipack/admin": "The back office: patients, home care requests, the access log, the widgets",
